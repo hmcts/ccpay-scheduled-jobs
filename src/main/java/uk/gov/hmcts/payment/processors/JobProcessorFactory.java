@@ -42,6 +42,9 @@ public class JobProcessorFactory {
         if(jobType.equalsIgnoreCase("duplicate-payment-process")){
             return new DuplicatePaymentProcessor();
         }
+        if(jobType.equalsIgnoreCase("telephony-callback-check")){
+            return new TelephonyCallbackCheckProcessor();
+        }
         return null;
     }
 }
