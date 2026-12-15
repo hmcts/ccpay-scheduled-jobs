@@ -30,3 +30,12 @@ POST - /jobs/email-pay-reports?payment_method=PBA&service_name=Financial Remedy&
 5. status-update
 
 PATCH - /jobs/card-payments-status-update
+
+6. telephony-callback-check
+
+PATCH - /jobs/telephony-callback-check
+
+This job invokes the Payment API check for an expired gap in PCIPal Telephony payment callbacks.
+Select it by setting `REPORT_NAME=telephony-callback-check`. The Payment API owns the payment
+selection, expiry rule, alerting, and environment toggle. Configure this as a separate scheduled
+job deployment so the existing job schedule and `REPORT_NAME` are not replaced.

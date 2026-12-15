@@ -64,6 +64,13 @@ class JobProcessorFactoryTest {
     }
 
     @Test
+    void createTelephonyCallbackCheckProcessor_returnsNonNullProcessor() {
+        TelephonyCallbackCheckProcessor processor =
+                (TelephonyCallbackCheckProcessor) factory.getJobType("telephony-callback-check");
+        assertNotNull(processor);
+    }
+
+    @Test
     void createProcessor_withInvalidJobType_returnsNull() {
         JobProcessor processor = factory.getJobType("invalid-job-type");
         assertNull(processor);
